@@ -1,0 +1,106 @@
+First 5 rows:
+   fixed acidity  volatile acidity  citric acid  ...  alcohol  quality  Id
+0            7.4              0.70         0.00  ...      9.4        5   0
+1            7.8              0.88         0.00  ...      9.8        5   1
+2            7.8              0.76         0.04  ...      9.8        5   2
+3           11.2              0.28         0.56  ...      9.8        6   3
+4            7.4              0.70         0.00  ...      9.4        5   4
+
+[5 rows x 13 columns]
+Shape: (1143, 13)
+Data types:
+fixed acidity           float64
+volatile acidity        float64
+citric acid             float64
+residual sugar          float64
+chlorides               float64
+free sulfur dioxide     float64
+total sulfur dioxide    float64
+density                 float64
+pH                      float64
+sulphates               float64
+alcohol                 float64
+quality                   int64
+Id                        int64
+dtype: object
+Missing values:
+fixed acidity           0
+volatile acidity        0
+citric acid             0
+residual sugar          0
+chlorides               0
+free sulfur dioxide     0
+total sulfur dioxide    0
+density                 0
+pH                      0
+sulphates               0
+alcohol                 0
+quality                 0
+Id                      0
+dtype: int64
+
+=== TARGET VARIABLE STATS ===
+count    1143.000000
+mean        5.657043
+std         0.805824
+min         3.000000
+25%         5.000000
+50%         6.000000
+75%         6.000000
+max         8.000000
+Name: quality, dtype: float64
+Saved: 01_quality_distribution.png
+Saved: 02_alcohol_vs_quality.png
+Saved: 03_acidity_vs_quality.png
+Saved: 04_correlation_matrix.png
+
+=== FEATURE ENGINEERING ===
+Added features: sulphates_density_ratio, alcohol_squared, acid_alcohol_interaction
+
+=== MODEL TRAINING ===
+Training set size: 914
+Testing set size: 229
+Linear Regression model trained
+Decision Tree model trained
+
+=== MODEL EVALUATION ===
+
+Linear Regression:
+  RMSE: 0.6254
+  MAE: 0.4866
+  R²: 0.2971
+
+Decision Tree:
+  RMSE: 0.6784
+  MAE: 0.5195
+  R²: 0.1729
+Saved: 05_residual_plots.png
+
+=== CROSS-VALIDATION (5-Fold) ===
+Linear Regression CV R²: 0.2961 ± 0.0664
+Decision Tree CV R²: 0.0323 ± 0.2561
+
+==================================================
+SUMMARY & RECOMMENDATIONS
+==================================================
+
+Key Findings:
+- Alcohol and volatile acidity are key predictors of wine quality
+- Linear Regression R²: 0.2971
+- Decision Tree R²: 0.1729
+- Best cross-validation performer: Linear Regression
+
+Limitations:
+- Subjective wine quality scores
+- Small to medium dataset size
+- Potential imbalanced target distribution
+
+Recommendations for Improvement:
+1. Try ensemble models (Random Forest, Gradient Boosting)
+2. Perform hyperparameter tuning
+3. Test different feature scaling methods
+4. Consider feature selection for better interpretability
+
+==================================================
+Analysis complete! Results saved to: group4_output
+==================================================
